@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { width:340px; background:#0a0a0f; color:#f0eff8; font-family:'Segoe UI',sans-serif; }
+    .screen { padding:20px; display:none; }
+    .screen.active { display:block; }
+    h1 { font-size:15px; font-weight:800; letter-spacing:2px; margin-bottom:4px; }
+    .sub { font-size:10px; color:#7a7a9a; margin-bottom:20px; }
+    input { width:100%; padding:9px 12px; background:#16161f; border:1px solid #2a2a38; border-radius:8px; color:#f0eff8; font-size:13px; outline:none; margin-bottom:10px; }
+    button { width:100%; padding:10px; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
+    .btn-red { background:#ff4d4d; color:white; }
+    .btn-red:disabled { opacity:.5; }
+    .btn-ghost { background:#16161f; color:#7a7a9a; border:1px solid #2a2a38; margin-top:8px; }
+    .error { background:#ff4d4d20; color:#ff9a9a; font-size:11px; padding:8px 12px; border-radius:6px; margin-bottom:10px; }
+    .link { text-align:center; font-size:11px; color:#7a7a9a; margin-top:12px; }
+    .link span { color:#ff4d4d; cursor:pointer; }
+    /* Result styles */
+    .score { font-size:36px; font-weight:900; }
+    .score.good{color:#00d68f} .score.mid{color:#ffb800} .score.bad{color:#ff4d4d}
+    .row { display:flex; justify-content:space-between; font-size:11px; color:#7a7a9a; margin:6px 0; }
+    .tag { display:inline-block; background:#ff4d4d25; color:#ff9a9a; font-size:9px; padding:2px 7px; border-radius:4px; margin:2px 2px 0 0; }
+    .tag.safe { background:#00d68f25; color:#00d68f; }
+    .explain { font-size:10px; color:#7a7a9a; margin-top:10px; line-height:1.7; border-top:1px solid #2a2a38; padding-top:10px; }
+    .conf-bar { height:4px; background:#2a2a38; border-radius:2px; margin:4px 0 10px; }
+    .conf-fill { height:4px; border-radius:2px; background:#ff4d4d; }
+    .user-bar { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; border-bottom:1px solid #2a2a38; font-size:11px; color:#7a7a9a; }
+    .status { font-size:11px; color:#7a7a9a; margin:10px 0; min-height:16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="screen active" id="loginScreen">
+    <div style="padding:20px">
+      <h1>Review<span style="color:#ff4d4d">Guard</span></h1>
+      <div class="sub">Sign in to analyze reviews</div>
+      <div class="error" id="loginError" style="display:none"></div>
+      <input type="email" id="loginEmail" placeholder="Email"/>
+      <input type="password" id="loginPassword" placeholder="Password"/>
+      <button class="btn-red" id="loginBtn">Sign In →</button>
+      <div class="link">No account? <span id="goRegister">Register</span></div>
+    </div>
+  </div>
+
+  <!-- Register Screen -->
+  <div class="screen" id="registerScreen">
+    <div style="padding:20px">
+      <h1>Review<span style="color:#ff4d4d">Guard</span></h1>
+      <div class="sub">Create account</div>
+      <div class="error" id="registerError" style="display:none"></div>
+      <input type="text" id="regName" placeholder="Full Name"/>
+      <input type="email" id="regEmail" placeholder="Email"/>
+      <input type="password" id="regPassword" placeholder="Password"/>
+      <button class="btn-red" id="registerBtn">Create Account →</button>
+      <div class="link">Have account? <span id="goLogin">Sign In</span></div>
+    </div>
+  </div>
+
+  <!-- Main Screen -->
+  <div class="screen" id="mainScreen">
+    <div class="user-bar">
+      <span id="userName">—</span>
+      <span id="logoutBtn" style="cursor:pointer;color:#ff4d4d">Logout</span>
+    </div>
+    <div style="padding:16px">
+      <div class="status" id="status"></div>
+      <button class="btn-red" id="analyzeBtn">🔍 Analyze This Page</button>
+
+      <div id="result" style="display:none;margin-top:14px">
+        <div id="scoreVal" class="score"></div>
+        <div class="conf-bar"><div class="conf-fill" id="confFill"></div></div>
+        <div class="row">
+          <span id="genuineSpan">—</span>
+          <span id="suspiciousSpan">—</span>
+          <span id="totalSpan">—</span>
+        </div>
+        <div id="reasons" style="margin-top:8px"></div>
+        <div class="explain" id="explanation"></div>
+        <button class="btn-ghost" id="openDash">Open Full Dashboard →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

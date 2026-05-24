@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ReviewScan - Fake Review Detector",
+  "version": "1.0",
+  "description": "Detect suspicious Amazon reviews using AI",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.amazon.com/*", "https://www.amazon.in/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://www.amazon.com/*", "https://www.amazon.in/*"],
+    "js": ["content.js"]
+  }]
+}

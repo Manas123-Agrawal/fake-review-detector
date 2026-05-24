@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ── Custom theme tokens (replaces tailwind.config.js in v4) ── */
+@theme {
+  --color-bg:      #0a0a0f;
+  --color-surface: #111118;
+  --color-card:    #16161f;
+  --color-border:  #2a2a38;
+  --color-accent:  #ff4d4d;
+  --color-accent2: #ff8c42;
+  --color-safe:    #00d68f;
+  --color-warn:    #ffb800;
+  --color-muted:   #7a7a9a;
+
+  --font-family-sans:  'Syne', sans-serif;
+  --font-family-mono:  'JetBrains Mono', monospace;
+  --font-family-serif: 'Instrument Serif', serif;
+}
+
+/* ── CSS variables used by inline styles across components ── */
+:root {
+  --bg:      #0a0a0f;
+  --surface: #111118;
+  --card:    #16161f;
+  --border:  #2a2a38;
+  --accent:  #ff4d4d;
+  --safe:    #00d68f;
+  --warn:    #ffb800;
+  --muted:   #7a7a9a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: #f0eff8;
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes spin  { to { transform: rotate(360deg); } }
+
+.fade-in { animation: fadeIn 0.45s ease forwards; }
+.pulse   { animation: pulse 2s infinite; }
+.spinner {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
