@@ -43,7 +43,7 @@ export default function Navbar() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '0.75rem',
             }}>🔍</span>
-            ReviewGuard
+            TrustCheck
             <span style={{
               fontFamily: 'JetBrains Mono, monospace',
               fontSize: '0.6rem', letterSpacing: '0.05em',

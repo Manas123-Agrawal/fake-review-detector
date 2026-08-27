@@ -25,7 +25,7 @@ export default function Login() {
     <div style={{ minHeight:'100vh', background:'var(--bg)', display:'flex', alignItems:'center', justifyContent:'center' }}>
       <div style={{ background:'var(--card)', border:'1px solid var(--border)', borderRadius:16, padding:40, width:380 }}>
         <h1 style={{ fontFamily:'Syne', fontWeight:800, fontSize:22, marginBottom:4 }}>
-          Review<span style={{ color:'var(--accent)' }}>Guard</span>
+          Trust<span style={{ color:'var(--accent)' }}>Check</span>
         </h1>
         <p style={{ color:'var(--muted)', fontSize:13, marginBottom:28 }}>Sign in to your account</p>
 

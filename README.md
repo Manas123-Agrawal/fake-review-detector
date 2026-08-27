@@ -1,4 +1,4 @@
-# ReviewGuard — Fake Review Detector
+# TrustCheck — AI Fake Review Detector for Responsible Commerce
 
 AI-based fake review detection system using Chrome Extension + MERN + Python ML.
 
